@@ -3,14 +3,8 @@ import 'package:provider/provider.dart';
 import 'package:tugas7/card_model.dart';
 import 'package:tugas7/product_page.dart';
 
-
 void main() {
-  runApp(
-    ChangeNotifierProvider(
-      create: (context) => CartModel(),
-      child: const MyApp(),
-    ),
-  );
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -18,10 +12,13 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Toko Pedia',
-      debugShowCheckedModeBanner: false,
-      home: ProductPage(),
+    return ChangeNotifierProvider(
+      create: (context) => CartModel(),
+      child: MaterialApp(
+        title: 'Toko Pedia',
+        debugShowCheckedModeBanner: false,
+        home: ProductPage(),
+      ),
     );
   }
 }
